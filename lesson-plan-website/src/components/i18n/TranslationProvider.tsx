@@ -1,32 +1,37 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react'
+import React, { useEffect, ReactNode } from 'react'
+import { useTranslation as useReactTranslation } from 'react-i18next'
+import { TranslationContext } from '../../contexts/TranslationContext'
 
-interface TranslationContextType {
-  language: string
-  setLanguage: (lang: string) => void
-  t: (key: string) => string
+interface TranslationProviderProps {
+  children: ReactNode
 }
 
-const TranslationContext = createContext<TranslationContextType | undefined>(undefined)
+export const TranslationProvider: React.FC<TranslationProviderProps> = ({ children }) => {
+  const { i18n, t } = useReactTranslation()
 
-export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState('en')
+  const setLanguage = (lang: string) => {
+    i18n.changeLanguage(lang)
+    // Set document direction based on language
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = lang
+  }
 
-  const t = (key: string): string => {
-    // Placeholder translation function
-    return key
+  useEffect(() => {
+    // Set initial direction based on current language
+    const currentLang = i18n.language
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr'
+    document.documentElement.lang = currentLang
+  }, [i18n.language])
+
+  const contextValue = {
+    language: i18n.language,
+    setLanguage,
+    t
   }
 
   return (
-    <TranslationContext.Provider value={{ language, setLanguage, t }}>
+    <TranslationContext.Provider value={contextValue}>
       {children}
     </TranslationContext.Provider>
   )
-}
-
-export const useTranslation = () => {
-  const context = useContext(TranslationContext)
-  if (context === undefined) {
-    throw new Error('useTranslation must be used within a TranslationProvider')
-  }
-  return context
 }

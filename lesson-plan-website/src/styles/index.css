@@ -10,6 +10,23 @@
   body {
     @apply bg-gray-50 text-gray-900;
   }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+  }
+  
+  [dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+    margin-inline-start: calc(1rem * var(--tw-space-x-reverse));
+    margin-inline-end: calc(1rem * calc(1 - var(--tw-space-x-reverse)));
+  }
+  
+  [dir="rtl"] .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+    margin-inline-start: calc(0.5rem * var(--tw-space-x-reverse));
+    margin-inline-end: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
+  }
 }
 
 @layer components {
@@ -27,5 +44,31 @@
   
   .input-field {
     @apply border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  /* RTL Components */
+  .flex-row-reverse-rtl {
+    @apply flex-row-reverse;
+  }
+
+  [dir="rtl"] .text-left-rtl {
+    @apply text-right;
+  }
+
+  [dir="rtl"] .text-right-rtl {
+    @apply text-left;
+  }
+
+  [dir="rtl"] .ml-auto-rtl {
+    @apply mr-auto;
+  }
+
+  [dir="rtl"] .mr-auto-rtl {
+    @apply ml-auto;
+  }
+
+  /* Language-specific font sizes for Arabic */
+  [lang="ar"] {
+    font-size: 0.95rem; /* Slightly smaller for Arabic text */
   }
 }
